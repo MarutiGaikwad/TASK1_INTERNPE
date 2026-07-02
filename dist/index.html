@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Savor the taste of royalty at Zaffran, the finest Indian bistro specializing in rich Dum Biryanis, sizzling starters, and premium traditional desserts. Browse our digital menu, customize your order, and reserve your feast online.">
+    <title>Zaffran | Premium Royal Indian Biryani & Bistro Menu</title>
+    
+    <!-- Google Fonts: Playfair Display for Regal Headings, Plus Jakarta Sans for Sleek UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+  <script type="module" crossorigin src="/assets/index-CwwUvKc_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CecUKXIg.css">
+</head>
+<body>
+    
+    <!-- Royal Background Pattern Overlays -->
+    <div class="royal-overlay"></div>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="brand-logo" id="brandLogo">
+                <span class="logo-icon"><i class="fa-solid fa-hotel"></i></span>
+                <div class="logo-text">
+                    <h1>ZAFFRAN</h1>
+                    <span class="tagline">The Royal Indian Kitchen</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#menu-section" class="active">Menu</a>
+                <a href="#signature-section">Our Legend</a>
+                <a href="#reviews-section">Reviews</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-toggle-btn" id="cartToggleBtn" aria-label="Open Shopping Cart">
+                    <span class="cart-icon-wrapper">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span class="cart-badge" id="cartBadgeCount">0</span>
+                    </span>
+                    <span class="cart-btn-text">My Feast</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-banner" id="heroBanner">
+        <div class="hero-content">
+            <span class="badge-gold"><i class="fa-solid fa-award"></i> Signature Experience</span>
+            <h2>A Heritage of Fragrant Spices & Royal Dum Biryani</h2>
+            <p>Step into a sensory journey curated with premium Kashmiri saffron, slow-cooked meats, and house-ground spices. Handcrafted to order, bringing royal flavors directly to your plate.</p>
+            <div class="hero-actions">
+                <a href="#menu-section" class="btn btn-primary" id="btnExploreMenu">Explore Menu</a>
+                <button class="btn btn-secondary" id="btnSignatureSpotlight">Signature Dishes</button>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="hero-glow-effect"></div>
+            <img src="/assets/zaffrani_biryani-jGF-cfBE.png" alt="Signature Royal Zaffrani Mutton Biryani in a brass Handi" class="hero-dish-img">
+        </div>
+    </section>
+
+    <!-- Main Menu Layout -->
+    <main class="menu-container" id="menu-section">
+        
+        <!-- Controls & Filters Section -->
+        <section class="filter-controls-section">
+            <div class="search-bar-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="menuSearchInput" placeholder="Search biryani, starters, desserts..." aria-label="Search dishes">
+                <button id="clearSearchBtn" class="clear-search-btn" aria-label="Clear Search" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Dietary Toggles (Veg / Non-Veg / Gluten-free) -->
+            <div class="dietary-filter-container">
+                <button class="diet-btn active" id="dietAllBtn">
+                    <i class="fa-solid fa-border-all"></i> All Dishes
+                </button>
+                <button class="diet-btn" id="dietVegBtn" data-filter="veg">
+                    <span class="veg-dot-icon"></span> Veg Only
+                </button>
+                <button class="diet-btn" id="dietNonVegBtn" data-filter="non-veg">
+                    <span class="nonveg-dot-icon"></span> Non-Veg Only
+                </button>
+                <button class="diet-btn" id="dietChefSpecialBtn">
+                    <i class="fa-solid fa-crown"></i> Chef's Specials
+                </button>
+            </div>
+        </section>
+
+        <!-- Category Scroll Selector -->
+        <section class="category-tabs-wrapper">
+            <div class="category-tabs" id="categoryTabs">
+                <!-- Dynamically populated, fallback hardcoded for accessibility -->
+                <button class="category-tab active" data-category="all">All</button>
+                <button class="category-tab" data-category="starters">Starters & Shorba</button>
+                <button class="category-tab" data-category="biryani">Royal Biryanis</button>
+                <button class="category-tab" data-category="curries">Regal Curries</button>
+                <button class="category-tab" data-category="breads">Tandoori Breads</button>
+                <button class="category-tab" data-category="desserts">Sweet Delights</button>
+                <button class="category-tab" data-category="drinks">Nectars & Elixirs</button>
+            </div>
+            <div class="category-border-line"></div>
+        </section>
+
+        <!-- Menu Grid Container -->
+        <section class="menu-grid-section">
+            <div class="results-meta">
+                <span id="resultsCount">Showing all items</span>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Dynamically Rendered Menu Cards -->
+            </div>
+            
+            <!-- Empty Search State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fa-solid fa-mortar-pestle empty-icon"></i>
+                <h3>No delicacies match your filters</h3>
+                <p>Try adjusting your search terms or selecting a different dietary filter.</p>
+                <button class="btn btn-primary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-Out Shopping Cart Panel -->
+    <div class="cart-sidebar-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar" aria-labelledby="cartHeading">
+        <div class="cart-header">
+            <h2 id="cartHeading"><i class="fa-solid fa-utensils"></i> Your Feast</h2>
+            <button class="close-cart-btn" id="closeCartBtn" aria-label="Close Shopping Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Area -->
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Dynamically populated cart items -->
+        </div>
+
+        <!-- Empty Cart State -->
+        <div class="cart-empty-state" id="cartEmptyState">
+            <i class="fa-solid fa-bowl-food empty-cart-icon"></i>
+            <p>Your royal platter is empty</p>
+            <p class="sub-text">Add your favorite signature dishes to begin your feast.</p>
+            <button class="btn btn-secondary btn-sm" id="cartStartOrderingBtn">Start Ordering</button>
+        </div>
+
+        <!-- Cart Footer (Calculations & Checkout) -->
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="calc-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₹0.00</span>
+            </div>
+            <div class="calc-row">
+                <span>GST (5%)</span>
+                <span id="cartGST">₹0.00</span>
+            </div>
+            <div class="calc-row">
+                <span>Royal Service Charge (10%)</span>
+                <span id="cartServiceCharge">₹0.00</span>
+            </div>
+            <div class="calc-row total-row">
+                <span>Total Amount</span>
+                <span id="cartTotal">₹0.00</span>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn">
+                <span>Confirm Royal Feast</span>
+                <i class="fa-solid fa-circle-check"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Item Details Modal -->
+    <div class="modal-overlay" id="itemDetailModalOverlay">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-content-grid" id="modalContentGrid">
+                <!-- Dynamically populated details content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success / Reservation Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <div class="success-icon-wrapper">
+                <i class="fa-solid fa-clipboard-check success-check-icon"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p class="royal-blessing">Your Royal Daawat is being prepared in the imperial kitchens of Zaffran.</p>
+            
+            <div class="order-summary-box">
+                <div class="summary-header">
+                    <span>Order ID: <strong id="successOrderId">ZF-29381</strong></span>
+                    <span>Status: <strong>Prep-stage</strong></span>
+                </div>
+                <div class="summary-details">
+                    <p><i class="fa-regular fa-clock"></i> Estimated Preparation: <strong>35-40 minutes</strong></p>
+                    <p><i class="fa-solid fa-location-dot"></i> Service Mode: <strong>Royal Fine Dining / Pickup</strong></p>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btnSuccessClose">Return to Menu</button>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>ZAFFRAN</h2>
+                <p>Authentic Awadhi & Nizami culinary experiences. Bringing you slow-cooked dum-cooked recipes from the royal tables.</p>
+            </div>
+            <div class="footer-info">
+                <div>
+                    <h4>Timings</h4>
+                    <p>Lunch: 12:00 PM - 3:30 PM</p>
+                    <p>Dinner: 7:00 PM - 11:30 PM</p>
+                </div>
+                <div>
+                    <h4>Location & Contact</h4>
+                    <p>Royal Palace Arcade, Ground Floor, Sector 5, Bengaluru</p>
+                    <p>Phone: +91 80 4390 1289 | support@zaffran-dining.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Zaffran Culinary Group. All rights reserved. Designed for Premium Fine Dining.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application File -->
+</body>
+</html>
